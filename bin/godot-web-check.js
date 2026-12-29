@@ -18,6 +18,7 @@ there, and that nothing goes wrong on the console. With --cases it plays the gam
   --no-isolation    leave out the two headers that an export with threads needs
   --allow-skips     exit 0 when the machine was too busy to judge something
   --json            print the results as JSON
+  --junit FILE      write the results as a JUnit XML file
   --serve [PORT]    only serve the folder, to look at it yourself (default port 8060)
   --help            this text
 
@@ -36,7 +37,7 @@ async function main() {
     options: {
       cases: { type: 'string' }, out: { type: 'string' }, page: { type: 'string', default: 'index.html' },
       browser: { type: 'string' }, 'boot-only': { type: 'boolean' }, gpu: { type: 'boolean' }, 'no-gpu': { type: 'boolean' },
-      'no-isolation': { type: 'boolean' }, 'allow-skips': { type: 'boolean' }, json: { type: 'boolean' },
+      'no-isolation': { type: 'boolean' }, 'allow-skips': { type: 'boolean' }, json: { type: 'boolean' }, junit: { type: 'string' },
       serve: { type: 'boolean' }, help: { type: 'boolean', short: 'h' },
     },
   });
@@ -61,6 +62,10 @@ async function main() {
   };
   if (v.gpu || v['no-gpu']) options.gpu = !!v.gpu;
   const r = await check(dir, options);
+  if (v.junit) {
+    const { toJUnit } = await import('../lib/junit.js');
+    fs.writeFileSync(v.junit, toJUnit(r));
+  }
   if (v.json) console.log(JSON.stringify(r, null, 1));
   else console.log(`\n${r.status.toUpperCase()}: ${r.results.length} checks, ${r.failed} failed, ${r.skipped} skipped`);
   return r.status === 'failed' ? 1 : r.status === 'skipped' && !v['allow-skips'] ? 3 : 0;
