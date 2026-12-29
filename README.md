@@ -28,7 +28,7 @@ PASSED: 22 checks, 0 failed, 0 skipped
 It needs Node 20 or later, and Chrome, Chromium or Edge on the machine.
 
 ```
-npm install --save-dev github:jeffrey-nz/godot-web-check
+npm install --save-dev godot-web-check
 ```
 
 ## Without touching your game
