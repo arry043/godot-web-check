@@ -6,6 +6,7 @@
       "steps": [
         { "audio": "silent" },
         { "canvas": "covers" },
+        { "drag": "volume_start", "to": "volume_end", "until": { "volume": 100 } },
         { "press": "start", "until": { "screen": "game" } },
         { "audio": "plays" },
         { "key": "Escape", "until": { "paused": true } },

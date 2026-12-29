@@ -1,11 +1,13 @@
 extends Control
-## The smallest game with something to check: a title, a button that beeps, a pause key, a save.
+## The smallest game with something to check: a title, a button that beeps, a pause key, a save,
+## and a volume slider to drag.
 
 var screen := "title"
 var paused := false
 var visits := 0
 var start := Button.new()
 var beep := AudioStreamPlayer.new()
+var volume := HSlider.new()
 
 
 func _ready() -> void:
@@ -21,6 +23,11 @@ func _ready() -> void:
 	start.position -= Vector2(120, 45)
 	start.pressed.connect(_on_start)
 	add_child(start)
+
+	volume.position = Vector2(20, 20)
+	volume.size = Vector2(200, 40)
+	volume.value = 0
+	add_child(volume)
 
 	var wav := AudioStreamWAV.new()
 	wav.format = AudioStreamWAV.FORMAT_16_BITS
@@ -49,4 +56,6 @@ func _process(_delta: float) -> void:
 	WebStatus.report({
 		"screen": screen, "paused": paused, "visits": visits,
 		"start": WebStatus.rect(start),
+		"volume": volume.value, "volume_end": WebStatus.page_rect(get_viewport(), Rect2(200, 20, 40, 40)),
+		"volume_start": WebStatus.page_rect(get_viewport(), Rect2(20, 20, 16, 40)),
 	})
