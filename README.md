@@ -158,6 +158,8 @@ GitHub's `ubuntu-latest` has Chrome already:
   with: { name: shots, path: shots }
 ```
 
+`--junit results.xml` also writes the results as a JUnit file, which GitLab and Jenkins show as a test report.
+
 [This repo's own workflow](.github/workflows/ci.yml) exports the example with Godot and checks it.
 
 ## From JavaScript

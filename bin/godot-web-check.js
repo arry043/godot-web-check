@@ -5,7 +5,6 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { toJunitXml } from '../lib/junit.js';
 
-
 const HELP = `godot-web-check <export folder> [options]
 
 Opens a Godot web export in headless Chrome and checks that it starts, that every file it asks for is
@@ -65,9 +64,9 @@ async function main() {
   if (v.gpu || v['no-gpu']) options.gpu = !!v.gpu;
   const r = await check(dir, options);
   if (v.junit) {
-  const outFile = path.resolve(v.junit);
-  fs.mkdirSync(path.dirname(outFile), { recursive: true });
-  fs.writeFileSync(outFile, toJunitXml(r), 'utf8');
+    const outFile = path.resolve(v.junit);
+    fs.mkdirSync(path.dirname(outFile), { recursive: true });
+    fs.writeFileSync(outFile, toJunitXml(r), 'utf8');
   }
   if (v.json) console.log(JSON.stringify(r, null, 1));
   else console.log(`\n${r.status.toUpperCase()}: ${r.results.length} checks, ${r.failed} failed, ${r.skipped} skipped`);

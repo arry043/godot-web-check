@@ -28,4 +28,9 @@ describe('toJunitXml', () => {
     assert.ok(xml.includes('<skipped message="cpu &gt; 85%" />'));
     assert.ok(xml.endsWith('</testsuites>\n'));
   });
+
+  it('leaves out the characters XML cannot hold, such as the start of a colour code', () => {
+    const xml = toJunitXml({ results: [{ case: 'boot', verdict: 'fail', what: 'console', detail: '\u001b[31mred' }] });
+    assert.ok(xml.includes('<failure message="[31mred">'));
+  });
 });
