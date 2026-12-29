@@ -28,7 +28,7 @@ PASSED: 22 checks, 0 failed, 0 skipped
 It needs Node 20 or later, and Chrome, Chromium or Edge on the machine.
 
 ```
-npm install --save-dev github:jeffrey-nz/godot-web-check
+npm install --save-dev godot-web-check
 ```
 
 ## Without touching your game
@@ -113,7 +113,9 @@ Each case gets a fresh browser profile, so there are no saves from the case befo
 | `{"press": "start"}` | Clicks the middle of a control you reported with `rect()`, waiting for it to appear. |
 | `{"touch": "start"}` | Taps it with a finger. |
 | `{"key": "Escape"}` | Presses a key, by [its browser name](https://developer.mozilla.org/docs/Web/API/UI_Events/Keyboard_event_key_values). |
+| `{"pad": "a"}` | Presses a gamepad button, by its [standard mapping](https://developer.mozilla.org/docs/Web/API/Gamepad/mapping) name: `a`, `b`, `x`, `y`, `lb`, `rb`, `lt`, `rt`, `back`, `start`, `l3`, `r3`, `dpad-up`, `dpad-down`, `dpad-left`, `dpad-right`, `guide`. The pad connects itself first, as a real one would. |
 | `{"click": [x, y]}`, `{"tap": [x, y]}` | The same at a place on the page. |
+| `{"drag": "card", "to": "slot"}` | Drags with the mouse button held. Each end is a control you reported, or `[x, y]`. |
 | `{"fingers": "start", "points": [...]}` | Several fingers at once: `start`, `move`, `end` or `cancel`. `points` lists every finger still down, each `{"at": "stick", "dx": 40, "id": 1}` or `{"xy": [x, y], "id": 2}`. |
 | `{"reload": true}` | Loads the page again. Saves in `user://` should survive it. |
 | `{"until": {...}}` | Waits for a status. It can be added to any step above. |
@@ -156,6 +158,8 @@ GitHub's `ubuntu-latest` has Chrome already:
   if: failure()
   with: { name: shots, path: shots }
 ```
+
+`--junit results.xml` also writes the results as a JUnit file, which GitLab and Jenkins show as a test report.
 
 [This repo's own workflow](.github/workflows/ci.yml) exports the example with Godot and checks it.
 
