@@ -29,7 +29,7 @@ c.addEventListener('mouseup', () => { s.dropped = held && over({ clientX: s.card
 for (const t of ['touchstart', 'touchend']) c.addEventListener(t, (e) => { s.fingers = e.touches.length; });
 addEventListener('gamepadconnected', () => { s.padConnected = true; });
 // Read the pad the way Godot does: poll it in the loop, by the standard mapping's button numbers.
-const PAD_NAMES = ['a','b','x','y','lb','rb','lt','rt','back','start','l3','r3','dpad-up','dpad-down','dpad-left','dpad-right','guide'];
+const PAD_NAMES = ['a','b','x','y','lb','rb','lt','rt','back','start','l3','r3','dpad-up','dpad-down','dpad-left','dpad-right'];
 setInterval(() => { const g = navigator.getGamepads && navigator.getGamepads()[0];
   if (g) { const down = g.buttons.map((b, i) => b.pressed ? PAD_NAMES[i] : '').filter(Boolean).join('+');
     if (down) s.pad = down; } }, 16);
